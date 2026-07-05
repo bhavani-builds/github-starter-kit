@@ -136,5 +136,4 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 ## Contact
 
-Your Name – your.email@example.com
-Project Link: https://github.com/your-username/your-repo-name
+Project Link: https://github.com/bhavani-builds/github-starter-kit
