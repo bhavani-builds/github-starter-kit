@@ -1,0 +1,47 @@
+# ===== OS files =====
+.DS_Store
+Thumbs.db
+
+# ===== Editor / IDE =====
+.vscode/
+.idea/
+*.swp
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# ===== Node / JavaScript =====
+node_modules/
+dist/
+build/
+.env
+npm-debug.log*
+yarn-error.log*
+
+# ===== Java =====
+*.class
+target/
+*.jar
+
+# ===== C/C++ =====
+*.o
+*.out
+*.exe
+
+# ===== Logs & temp files =====
+*.log
+*.tmp
+*.bak
+
+# ===== Secrets — never commit these =====
+.env
+.env.local
+*.pem
+*.key
+credentials.json

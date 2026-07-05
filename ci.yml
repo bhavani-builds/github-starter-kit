@@ -1,0 +1,58 @@
+# Save this file as: .github/workflows/ci.yml
+#
+# WHAT THIS DOES:
+# Every time you push code or open a pull request, GitHub will automatically
+# spin up a fresh Ubuntu machine, install your dependencies, and run your
+# tests. This is called Continuous Integration (CI). It's a great habit to
+# show on student projects because it proves your code is actually tested,
+# not just "works on my machine."
+#
+# This example is written for a Python project using pytest.
+# If you're using Node.js instead, see the commented alternative at the bottom.
+
+name: CI
+
+# When should this workflow run?
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Copy your repo's code onto the runner machine
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Step 3: Install your project's dependencies
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Step 4: Run your test suite
+      - name: Run tests
+        run: pytest
+
+# ---------------------------------------------------------------------------
+# NODE.JS VERSION (delete the Python job above and use this instead if needed)
+# ---------------------------------------------------------------------------
+#   test:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - uses: actions/checkout@v4
+#       - uses: actions/setup-node@v4
+#         with:
+#           node-version: "20"
+#       - run: npm install
+#       - run: npm test
